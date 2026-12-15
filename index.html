@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annoor Islamia College — Student Admission Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --primary-light: #ecfdf5;
+      --accent: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus-ring: rgba(6, 95, 70, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Action Bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .btn-danger:hover {
+      background: #ffe4e6;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* Institution Banner */
+    .college-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #047857 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.16);
+    }
+
+    .college-banner .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .college-banner h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .college-banner p {
+      margin: 6px 0 0;
+      font-size: 0.96rem;
+      color: #d1fae5;
+      font-weight: 500;
+    }
+
+    /* Form Section Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .section-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .field label .tamil-hint {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #94a3b8;
+      font-size: 0.88rem;
+    }
+
+    .bottom-cta {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Official Printable Sheet (Hidden in normal edit mode, shown in Preview & Print) */
+    #printSheet {
+      display: none;
+      background: #ffffff;
+      color: #000000;
+      max-width: 210mm;
+      margin: 20px auto;
+      padding: 12mm 14mm;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+    }
+
+    body.preview-mode #editorView {
+      display: none;
+    }
+
+    body.preview-mode #printSheet {
+      display: block;
+    }
+
+    .sheet-header {
+      text-align: center;
+      border-bottom: 2px solid #064e3b;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-header h1 {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 800;
+      color: #064e3b;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .sheet-header .sheet-subtitle {
+      margin: 3px 0 0;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+    }
+
+    .sheet-section {
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+
+    .sheet-section-title {
+      background: #064e3b;
+      color: #ffffff;
+      font-size: 9.2pt;
+      font-weight: 700;
+      padding: 4px 8px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 8.8pt;
+    }
+
+    .sheet-table td {
+      border: 1px solid #64748b;
+      padding: 4.5px 7px;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    .sheet-label {
+      font-weight: 700;
+      color: #1e293b;
+      background: #f1f5f9;
+      width: 22%;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet-val {
+      color: #000000;
+      width: 28%;
+      min-height: 18px;
+      font-weight: 500;
+    }
+
+    .sheet-signatures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 18px;
+      break-inside: avoid;
+      font-size: 8.8pt;
+    }
+
+    .sig-box {
+      border-top: 1px solid #334155;
+      padding-top: 5px;
+      text-align: center;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      .toolbar, #editorView {
+        display: none !important;
+      }
+
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .toolbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-actions {
+        justify-content: space-between;
+      }
+      .toolbar-actions button {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.82rem;
+      }
+      .sheet-signatures {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Action Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-status">
+        <span class="status-dot"></span>
+        <span id="saveStatus">Auto-saved locally</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-secondary" id="togglePreviewBtn" onclick="togglePreview()">
+          <span id="previewBtnIcon">👁️</span>
+          <span id="previewBtnText">Preview Print Form</span>
+        </button>
+        <button type="button" class="btn-danger" onclick="clearForm()">
+          🗑️ Clear
+        </button>
+        <button type="button" class="btn-primary" onclick="triggerPrint()">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Form View -->
+  <main class="container" id="editorView">
+    <div class="college-banner">
+      <div class="badge">Official Admission Portal</div>
+      <h1>Annoor Islamia College</h1>
+      <p>Student Admission Form — Fill details below &amp; click Print / Save PDF</p>
+    </div>
+
+    <form id="admissionForm" autocomplete="on">
+      <!-- Section 1: Admin and Academic -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-num">Section 1</span>
+          <h2 class="section-title">Admin and Academic Details</h2>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="admissionNo">1. Admission No</label>
+            <input type="text" id="admissionNo" name="admissionNo" placeholder="e.g., AnH1005" />
+          </div>
+          <div class="field">
+            <label for="rollNo">2. Roll No</label>
+            <input type="text" id="rollNo" name="rollNo" placeholder="Enter Roll Number" />
+          </div>
+          <div class="field">
+            <label for="studentNameEn">3. Student Name (in English)</label>
+            <input type="text" id="studentNameEn" name="studentNameEn" placeholder="e.g., N. Muhafiz" />
+          </div>
+          <div class="field">
+            <label for="studentNameTa">4. Student Name (in Tamil) <span class="tamil-hint">மாணவர் பெயர்</span></label>
+            <input type="text" id="studentNameTa" name="studentNameTa" placeholder="தமிழில் பெயர்" />
+          </div>
+          <div class="field">
+            <label for="studentClass">5. Class</label>
+            <input type="text" id="studentClass" name="studentClass" placeholder="e.g., Sixth Standard (6th)" />
+          </div>
+          <div class="field">
+            <label for="nazrahHifz">6. Nazrah / Hifz</label>
+            <input type="text" id="nazrahHifz" name="nazrahHifz" list="nazrahOptions" placeholder="Select or type Nazrah / Hifz" />
+            <datalist id="nazrahOptions">
+              <option value="Nazrah"></option>
+              <option value="Hifz"></option>
+              <option value="Nazrah & Hifz"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="dob">7. Date of Birth</label>
+            <input type="date" id="dob" name="dob" />
+          </div>
+          <div class="field">
+            <label for="gender">8. Gender</label>
+            <select id="gender" name="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">9. Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Primary Contact Number" />
+          </div>
+          <div class="field">
+            <label for="admissionDate">10. Admission Date</label>
+            <input type="date" id="admissionDate" name="admissionDate" />
+          </div>
+          <div class="field">
+            <label for="academicSection">11. Academic Section</label>
+            <input type="text" id="academicSection" name="academicSection" placeholder="e.g., 2026-2027 / A" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Student Personal Identity -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-num">Section 2</span>
+          <h2 class="section-title">Student Personal Identity</h2>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="studentAadhar">1. Aadhaar No</label>
+            <input type="text" id="studentAadhar" name="studentAadhar" inputmode="numeric" maxlength="14" placeholder="0000 0000 0000" data-aadhaar="true" />
+          </div>
+          <div class="field">
+            <label for="bloodGroup">2. Blood Group</label>
+            <select id="bloodGroup" name="bloodGroup">
+              <option value="">Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="religion">3. Religion</label>
+            <input type="text" id="religion" name="religion" placeholder="e.g., Muslim" />
+          </div>
+          <div class="field">
+            <label for="community">4. Community</label>
+            <input type="text" id="community" name="community" placeholder="e.g., BCM / BC / MBC / OC" />
+          </div>
+          <div class="field">
+            <label for="caste">5. Caste</label>
+            <input type="text" id="caste" name="caste" placeholder="Enter Caste" />
+          </div>
+          <div class="field">
+            <label for="languagesKnown">6. Languages Known</label>
+            <input type="text" id="languagesKnown" name="languagesKnown" placeholder="e.g., Tamil, English, Arabic" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Address and Emergency Contact -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-num">Section 3</span>
+          <h2 class="section-title">Address and Emergency Contact</h2>
+        </div>
+        <div class="grid">
+          <div class="field full">
+            <label for="address">1. Address (Door No, Street, Locality)</label>
+            <textarea id="address" name="address" placeholder="Enter full residential street address"></textarea>
+          </div>
+          <div class="field">
+            <label for="residentialAt">2. Residential At (Town / Village)</label>
+            <input type="text" id="residentialAt" name="residentialAt" placeholder="Village / Town / Area" />
+          </div>
+          <div class="field">
+            <label for="residentialPost">3. Residential Post Office</label>
+            <input type="text" id="residentialPost" name="residentialPost" placeholder="Post Office Name" />
+          </div>
+          <div class="field">
+            <label for="residentialDistrict">4. Residential District</label>
+            <input type="text" id="residentialDistrict" name="residentialDistrict" placeholder="e.g., Tiruchirappalli" />
+          </div>
+          <div class="field">
+            <label for="residentialPin">5. Residential Pin Code</label>
+            <input type="text" id="residentialPin" name="residentialPin" inputmode="numeric" maxlength="6" placeholder="6-digit Pin Code" />
+          </div>
+          <div class="field">
+            <label for="distanceKm">6. Distance from School (km)</label>
+            <input type="text" id="distanceKm" name="distanceKm" placeholder="e.g., 5 km" />
+          </div>
+          <div class="field">
+            <label for="preferredSms">7. Preferred Phone / SMS</label>
+            <input type="tel" id="preferredSms" name="preferredSms" placeholder="Mobile number for SMS alerts" />
+          </div>
+          <div class="field">
+            <label for="emergencyNo">8. Emergency Contact No</label>
+            <input type="tel" id="emergencyNo" name="emergencyNo" placeholder="Emergency Phone Number" />
+          </div>
+          <div class="field">
+            <label for="emergencyPerson">9. Emergency Contact Person</label>
+            <input type="text" id="emergencyPerson" name="emergencyPerson" placeholder="Contact Person Name" />
+          </div>
+          <div class="field">
+            <label for="emergencyRelation">10. Emergency Relationship</label>
+            <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="e.g., Father / Uncle / Guardian" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Father's Details -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-num">Section 4</span>
+          <h2 class="section-title">Father's Details</h2>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="fatherNameEn">1. Father's Name (in English)</label>
+            <input type="text" id="fatherNameEn" name="fatherNameEn" placeholder="Father's full name in English" />
+          </div>
+          <div class="field">
+            <label for="fatherNameTa">2. Father's Name (in Tamil) <span class="tamil-hint">தந்தையின் பெயர்</span></label>
+            <input type="text" id="fatherNameTa" name="fatherNameTa" placeholder="தமிழில் தந்தையின் பெயர்" />
+          </div>
+          <div class="field">
+            <label for="fatherAge">3. Father's Age</label>
+            <input type="number" id="fatherAge" name="fatherAge" min="18" max="110" placeholder="Age in years" />
+          </div>
+          <div class="field">
+            <label for="fatherQualification">4. Father's Qualification</label>
+            <input type="text" id="fatherQualification" name="fatherQualification" placeholder="Educational Qualification" />
+          </div>
+          <div class="field">
+            <label for="fatherAadhar">5. Father's Aadhaar No</label>
+            <input type="text" id="fatherAadhar" name="fatherAadhar" inputmode="numeric" maxlength="14" placeholder="0000 0000 0000" data-aadhaar="true" />
+          </div>
+          <div class="field">
+            <label for="fatherOccupation">6. Father's Occupation</label>
+            <input type="text" id="fatherOccupation" name="fatherOccupation" placeholder="e.g., Business / Engineer / Teacher" />
+          </div>
+          <div class="field">
+            <label for="fatherDesignation">7. Father's Designation</label>
+            <input type="text" id="fatherDesignation" name="fatherDesignation" placeholder="Role / Title" />
+          </div>
+          <div class="field">
+            <label for="fatherMobile">8. Father's Mobile No</label>
+            <input type="tel" id="fatherMobile" name="fatherMobile" placeholder="Mobile Number" />
+          </div>
+          <div class="field">
+            <label for="fatherEmail">9. Father's Email</label>
+            <input type="email" id="fatherEmail" name="fatherEmail" placeholder="father@example.com" />
+          </div>
+          <div class="field full">
+            <label for="fatherOffice">10. Father's Office Address</label>
+            <textarea id="fatherOffice" name="fatherOffice" placeholder="Office / Workplace Address"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Mother's Details -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-num">Section 5</span>
+          <h2 class="section-title">Mother's Details</h2>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="motherNameEn">1. Mother's Name (in English)</label>
+            <input type="text" id="motherNameEn" name="motherNameEn" placeholder="Mother's full name in English" />
+          </div>
+          <div class="field">
+            <label for="motherNameTa">2. Mother's Name (in Tamil) <span class="tamil-hint">தாயின் பெயர்</span></label>
+            <input type="text" id="motherNameTa" name="motherNameTa" placeholder="தமிழில் தாயின் பெயர்" />
+          </div>
+          <div class="field">
+            <label for="motherAge">3. Mother's Age</label>
+            <input type="number" id="motherAge" name="motherAge" min="18" max="110" placeholder="Age in years" />
+          </div>
+          <div class="field">
+            <label for="motherQualification">4. Mother's Qualification</label>
+            <input type="text" id="motherQualification" name="motherQualification" placeholder="Educational Qualification" />
+          </div>
+          <div class="field">
+            <label for="motherAadhar">5. Mother's Aadhaar No</label>
+            <input type="text" id="motherAadhar" name="motherAadhar" inputmode="numeric" maxlength="14" placeholder="0000 0000 0000" data-aadhaar="true" />
+          </div>
+          <div class="field">
+            <label for="motherOccupation">6. Mother's Occupation</label>
+            <input type="text" id="motherOccupation" name="motherOccupation" placeholder="e.g., Homemaker / Teacher" />
+          </div>
+          <div class="field">
+            <label for="motherDesignation">7. Mother's Designation</label>
+            <input type="text" id="motherDesignation" name="motherDesignation" placeholder="Role / Title" />
+          </div>
+          <div class="field">
+            <label for="motherMobile">8. Mother's Mobile No</label>
+            <input type="tel" id="motherMobile" name="motherMobile" placeholder="Mobile Number" />
+          </div>
+          <div class="field">
+            <label for="motherEmail">9. Mother's Email</label>
+            <input type="email" id="motherEmail" name="motherEmail" placeholder="mother@example.com" />
+          </div>
+          <div class="field full">
+            <label for="motherOffice">10. Mother's Office Address</label>
+            <textarea id="motherOffice" name="motherOffice" placeholder="Office / Workplace Address (if applicable)"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-cta">
+        <button type="button" class="btn-secondary" onclick="togglePreview()">👁️ Preview Official Sheet</button>
+        <button type="button" class="btn-primary" onclick="triggerPrint()">🖨️ Print / Save as PDF</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Official Printable A4 Document -->
+  <section id="printSheet" aria-label="Printable Admission Form">
+    <div class="sheet-header">
+      <h1>Annoor Islamia College</h1>
+      <div class="sheet-subtitle">Student Admission Form</div>
+    </div>
+
+    <div class="sheet-meta">
+      <div><strong>Admission No:</strong> <span id="p_admissionNo">________________</span></div>
+      <div><strong>Academic Section:</strong> <span id="p_academicSection">________________</span></div>
+      <div><strong>Admission Date:</strong> <span id="p_admissionDate">________________</span></div>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="sheet-section">
+      <div class="sheet-section-title">Section 1: Admin and Academic Details</div>
+      <table class="sheet-table">
+        <tr>
+          <td class="sheet-label">1. Admission No</td>
+          <td class="sheet-val" id="t_admissionNo"></td>
+          <td class="sheet-label">2. Roll No</td>
+          <td class="sheet-val" id="t_rollNo"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">3. Student Name (English)</td>
+          <td class="sheet-val" id="t_studentNameEn"></td>
+          <td class="sheet-label">4. Student Name (Tamil)</td>
+          <td class="sheet-val" id="t_studentNameTa"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">5. Class</td>
+          <td class="sheet-val" id="t_studentClass"></td>
+          <td class="sheet-label">6. Nazrah / Hifz</td>
+          <td class="sheet-val" id="t_nazrahHifz"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">7. Date of Birth</td>
+          <td class="sheet-val" id="t_dob"></td>
+          <td class="sheet-label">8. Gender</td>
+          <td class="sheet-val" id="t_gender"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">9. Phone</td>
+          <td class="sheet-val" id="t_phone"></td>
+          <td class="sheet-label">10. Admission Date</td>
+          <td class="sheet-val" id="t_admissionDate"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">11. Academic Section</td>
+          <td class="sheet-val" colspan="3" id="t_academicSection"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="sheet-section">
+      <div class="sheet-section-title">Section 2: Student Personal Identity</div>
+      <table class="sheet-table">
+        <tr>
+          <td class="sheet-label">1. Aadhaar No</td>
+          <td class="sheet-val" id="t_studentAadhar"></td>
+          <td class="sheet-label">2. Blood Group</td>
+          <td class="sheet-val" id="t_bloodGroup"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">3. Religion</td>
+          <td class="sheet-val" id="t_religion"></td>
+          <td class="sheet-label">4. Community</td>
+          <td class="sheet-val" id="t_community"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">5. Caste</td>
+          <td class="sheet-val" id="t_caste"></td>
+          <td class="sheet-label">6. Languages Known</td>
+          <td class="sheet-val" id="t_languagesKnown"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="sheet-section">
+      <div class="sheet-section-title">Section 3: Address and Emergency Contact</div>
+      <table class="sheet-table">
+        <tr>
+          <td class="sheet-label">1. Address</td>
+          <td class="sheet-val" colspan="3" id="t_address"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">2. Residential At</td>
+          <td class="sheet-val" id="t_residentialAt"></td>
+          <td class="sheet-label">3. Residential Post Office</td>
+          <td class="sheet-val" id="t_residentialPost"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">4. Residential District</td>
+          <td class="sheet-val" id="t_residentialDistrict"></td>
+          <td class="sheet-label">5. Residential Pin Code</td>
+          <td class="sheet-val" id="t_residentialPin"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">6. Distance from School (km)</td>
+          <td class="sheet-val" id="t_distanceKm"></td>
+          <td class="sheet-label">7. Preferred Phone / SMS</td>
+          <td class="sheet-val" id="t_preferredSms"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">8. Emergency Contact No</td>
+          <td class="sheet-val" id="t_emergencyNo"></td>
+          <td class="sheet-label">9. Emergency Contact Person</td>
+          <td class="sheet-val" id="t_emergencyPerson"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">10. Emergency Relationship</td>
+          <td class="sheet-val" colspan="3" id="t_emergencyRelation"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="sheet-section">
+      <div class="sheet-section-title">Section 4: Father's Details</div>
+      <table class="sheet-table">
+        <tr>
+          <td class="sheet-label">1. Father's Name (English)</td>
+          <td class="sheet-val" id="t_fatherNameEn"></td>
+          <td class="sheet-label">2. Father's Name (Tamil)</td>
+          <td class="sheet-val" id="t_fatherNameTa"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">3. Father's Age</td>
+          <td class="sheet-val" id="t_fatherAge"></td>
+          <td class="sheet-label">4. Father's Qualification</td>
+          <td class="sheet-val" id="t_fatherQualification"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">5. Father's Aadhaar No</td>
+          <td class="sheet-val" id="t_fatherAadhar"></td>
+          <td class="sheet-label">6. Father's Occupation</td>
+          <td class="sheet-val" id="t_fatherOccupation"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">7. Father's Designation</td>
+          <td class="sheet-val" id="t_fatherDesignation"></td>
+          <td class="sheet-label">8. Father's Mobile No</td>
+          <td class="sheet-val" id="t_fatherMobile"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">9. Father's Email</td>
+          <td class="sheet-val" id="t_fatherEmail"></td>
+          <td class="sheet-label">10. Father's Office Address</td>
+          <td class="sheet-val" id="t_fatherOffice"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="sheet-section">
+      <div class="sheet-section-title">Section 5: Mother's Details</div>
+      <table class="sheet-table">
+        <tr>
+          <td class="sheet-label">1. Mother's Name (English)</td>
+          <td class="sheet-val" id="t_motherNameEn"></td>
+          <td class="sheet-label">2. Mother's Name (Tamil)</td>
+          <td class="sheet-val" id="t_motherNameTa"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">3. Mother's Age</td>
+          <td class="sheet-val" id="t_motherAge"></td>
+          <td class="sheet-label">4. Mother's Qualification</td>
+          <td class="sheet-val" id="t_motherQualification"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">5. Mother's Aadhaar No</td>
+          <td class="sheet-val" id="t_motherAadhar"></td>
+          <td class="sheet-label">6. Mother's Occupation</td>
+          <td class="sheet-val" id="t_motherOccupation"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">7. Mother's Designation</td>
+          <td class="sheet-val" id="t_motherDesignation"></td>
+          <td class="sheet-label">8. Mother's Mobile No</td>
+          <td class="sheet-val" id="t_motherMobile"></td>
+        </tr>
+        <tr>
+          <td class="sheet-label">9. Mother's Email</td>
+          <td class="sheet-val" id="t_motherEmail"></td>
+          <td class="sheet-label">10. Mother's Office Address</td>
+          <td class="sheet-val" id="t_motherOffice"></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="sheet-signatures">
+      <div class="sig-box">Signature of Parent / Guardian</div>
+      <div class="sig-box">Verified By (Office / Staff)</div>
+      <div class="sig-box">Principal — Annoor Islamia College</div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'annoor_islamia_admission_v1';
+    const form = document.getElementById('admissionForm');
+    const saveStatus = document.getElementById('saveStatus');
+
+    const FIELD_IDS = [
+      'admissionNo', 'rollNo', 'studentNameEn', 'studentNameTa', 'studentClass',
+      'nazrahHifz', 'dob', 'gender', 'phone', 'admissionDate', 'academicSection',
+      'studentAadhar', 'bloodGroup', 'religion', 'community', 'caste', 'languagesKnown',
+      'address', 'residentialAt', 'residentialPost', 'residentialDistrict',
+      'residentialPin', 'distanceKm', 'preferredSms', 'emergencyNo',
+      'emergencyPerson', 'emergencyRelation',
+      'fatherNameEn', 'fatherNameTa', 'fatherAge', 'fatherQualification',
+      'fatherAadhar', 'fatherOccupation', 'fatherDesignation', 'fatherMobile',
+      'fatherEmail', 'fatherOffice',
+      'motherNameEn', 'motherNameTa', 'motherAge', 'motherQualification',
+      'motherAadhar', 'motherOccupation', 'motherDesignation', 'motherMobile',
+      'motherEmail', 'motherOffice'
+    ];
+
+    function formatAadhaar(val) {
+      const digits = val.replace(/\D/g, '').slice(0, 12);
+      return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    document.querySelectorAll('[data-aadhaar="true"]').forEach(input => {
+      input.addEventListener('input', () => {
+        input.value = formatAadhaar(input.value);
+      });
+    });
+
+    const pinInput = document.getElementById('residentialPin');
+    if (pinInput) {
+      pinInput.addEventListener('input', () => {
+        pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 6);
+      });
+    }
+
+    function saveDraft() {
+      const data = {};
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        saveStatus.textContent = 'Draft saved automatically';
+      } catch (e) {
+        saveStatus.textContent = 'Ready to fill & print';
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        FIELD_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && data[id] !== undefined) {
+            el.value = data[id];
+          }
+        });
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function populatePrintSheet() {
+      FIELD_IDS.forEach(id => {
+        const inputEl = document.getElementById(id);
+        const targetEl = document.getElementById('t_' + id);
+        if (!inputEl || !targetEl) return;
+        let val = (inputEl.value || '').trim();
+        if (id === 'dob' || id === 'admissionDate') {
+          val = formatDisplayDate(val);
+        }
+        targetEl.textContent = val;
+      });
+
+      const admNo = (document.getElementById('admissionNo').value || '').trim();
+      const acadSec = (document.getElementById('academicSection').value || '').trim();
+      const admDate = formatDisplayDate((document.getElementById('admissionDate').value || '').trim());
+
+      document.getElementById('p_admissionNo').textContent = admNo || '________________';
+      document.getElementById('p_academicSection').textContent = acadSec || '________________';
+      document.getElementById('p_admissionDate').textContent = admDate || '________________';
+    }
+
+    function togglePreview() {
+      populatePrintSheet();
+      const isPreview = document.body.classList.toggle('preview-mode');
+      document.getElementById('previewBtnIcon').textContent = isPreview ? '✏️' : '👁️';
+      document.getElementById('previewBtnText').textContent = isPreview ? 'Edit Form' : 'Preview Print Form';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerPrint() {
+      populatePrintSheet();
+      window.print();
+    }
+
+    function clearForm() {
+      if (!confirm('Clear all entered fields?')) return;
+      form.reset();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      populatePrintSheet();
+      saveStatus.textContent = 'Form cleared';
+    }
+
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+    window.addEventListener('beforeprint', populatePrintSheet);
+
+    loadDraft();
+    populatePrintSheet();
+  </script>
+</body>
+</html>
