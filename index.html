@@ -216,6 +216,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      position: relative;
     }
 
     .field.full {
@@ -228,15 +229,28 @@
       color: #334155;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .field label .tamil-hint {
-      font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 0.76rem;
+    .tamil-toggle-btn {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
       color: var(--primary);
-      font-weight: 500;
+      border: 1px solid #a7f3d0;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .tamil-toggle-btn.off {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
     }
 
     input, select, textarea {
@@ -265,6 +279,62 @@
     input::placeholder, textarea::placeholder {
       color: #94a3b8;
       font-size: 0.88rem;
+    }
+
+    /* Tamil Transliteration Suggestion Bar */
+    .tamil-suggest-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      z-index: 20;
+    }
+
+    .tamil-suggest-bar.visible {
+      display: flex;
+    }
+
+    .tamil-chip {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .tamil-chip:hover, .tamil-chip.primary-choice {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tamil-chip.en-fallback {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f1f5f9;
+    }
+
+    .tamil-chip.en-fallback:hover {
+      background: #e2e8f0;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .tamil-hint-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: auto;
     }
 
     .bottom-cta {
@@ -408,7 +478,7 @@
         padding: 0;
       }
 
-      .toolbar, #editorView {
+      .toolbar, #editorView, .tamil-suggest-bar {
         display: none !important;
       }
 
@@ -497,8 +567,12 @@
             <input type="text" id="studentNameEn" name="studentNameEn" placeholder="e.g., N. Muhafiz" />
           </div>
           <div class="field">
-            <label for="studentNameTa">4. Student Name (in Tamil) <span class="tamil-hint">மாணவர் பெயர்</span></label>
-            <input type="text" id="studentNameTa" name="studentNameTa" placeholder="தமிழில் பெயர்" />
+            <label for="studentNameTa">
+              <span>4. Student Name (in Tamil)</span>
+              <button type="button" class="tamil-toggle-btn" data-toggle-for="studentNameTa" title="Toggle English-to-Tamil auto-typing">அ தமிழ் Auto: ON</button>
+            </label>
+            <input type="text" id="studentNameTa" name="studentNameTa" data-tamil-translit="true" data-en-source="studentNameEn" placeholder="Type in English (e.g., Muhafiz) + Space" />
+            <div class="tamil-suggest-bar" id="suggest_studentNameTa"></div>
           </div>
           <div class="field">
             <label for="studentClass">5. Class</label>
@@ -646,8 +720,12 @@
             <input type="text" id="fatherNameEn" name="fatherNameEn" placeholder="Father's full name in English" />
           </div>
           <div class="field">
-            <label for="fatherNameTa">2. Father's Name (in Tamil) <span class="tamil-hint">தந்தையின் பெயர்</span></label>
-            <input type="text" id="fatherNameTa" name="fatherNameTa" placeholder="தமிழில் தந்தையின் பெயர்" />
+            <label for="fatherNameTa">
+              <span>2. Father's Name (in Tamil)</span>
+              <button type="button" class="tamil-toggle-btn" data-toggle-for="fatherNameTa" title="Toggle English-to-Tamil auto-typing">அ தமிழ் Auto: ON</button>
+            </label>
+            <input type="text" id="fatherNameTa" name="fatherNameTa" data-tamil-translit="true" data-en-source="fatherNameEn" placeholder="Type in English + Space for Tamil" />
+            <div class="tamil-suggest-bar" id="suggest_fatherNameTa"></div>
           </div>
           <div class="field">
             <label for="fatherAge">3. Father's Age</label>
@@ -696,8 +774,12 @@
             <input type="text" id="motherNameEn" name="motherNameEn" placeholder="Mother's full name in English" />
           </div>
           <div class="field">
-            <label for="motherNameTa">2. Mother's Name (in Tamil) <span class="tamil-hint">தாயின் பெயர்</span></label>
-            <input type="text" id="motherNameTa" name="motherNameTa" placeholder="தமிழில் தாயின் பெயர்" />
+            <label for="motherNameTa">
+              <span>2. Mother's Name (in Tamil)</span>
+              <button type="button" class="tamil-toggle-btn" data-toggle-for="motherNameTa" title="Toggle English-to-Tamil auto-typing">அ தமிழ் Auto: ON</button>
+            </label>
+            <input type="text" id="motherNameTa" name="motherNameTa" data-tamil-translit="true" data-en-source="motherNameEn" placeholder="Type in English + Space for Tamil" />
+            <div class="tamil-suggest-bar" id="suggest_motherNameTa"></div>
           </div>
           <div class="field">
             <label for="motherAge">3. Mother's Age</label>
@@ -960,6 +1042,423 @@
       'motherEmail', 'motherOffice'
     ];
 
+    /* =====================================================================
+       ENGLISH -> TAMIL PHONETIC AUTO-TYPING (ONLY FOR TAMIL FIELDS)
+       ===================================================================== */
+    const TAMIL_CONSONANTS = [
+      ['shri', 'ஸ்ரீ'],
+      ['sri', 'ஸ்ரீ'],
+      ['ksh', 'க்ஷ்'],
+      ['nch', 'ஞ்'],
+      ['nj', 'ஞ்'],
+      ['ng', 'ங்'],
+      ['zh', 'ழ்'],
+      ['sh', 'ஷ்'],
+      ['ch', 'ச்'],
+      ['th', 'த்'],
+      ['dh', 'த்'],
+      ['nh', 'ந்'],
+      ['ph', 'ப்'],
+      ['bh', 'ப்'],
+      ['gh', 'க்'],
+      ['kh', 'க்'],
+      ['k', 'க்'],
+      ['g', 'க்'],
+      ['c', 'ச்'],
+      ['q', 'க்'],
+      ['s', 'ஸ்'],
+      ['j', 'ஜ்'],
+      ['t', 'ட்'],
+      ['d', 'ட்'],
+      ['N', 'ண்'],
+      ['n', 'ன்'],
+      ['p', 'ப்'],
+      ['b', 'ப்'],
+      ['f', 'ப்'],
+      ['m', 'ம்'],
+      ['y', 'ய்'],
+      ['r', 'ர்'],
+      ['R', 'ற்'],
+      ['l', 'ல்'],
+      ['L', 'ள்'],
+      ['v', 'வ்'],
+      ['w', 'வ்'],
+      ['z', 'ஸ்'],
+      ['h', 'ஹ்']
+    ];
+
+    const TAMIL_VOWELS = [
+      ['aa', 'ஆ', 'ா'],
+      ['A',  'ஆ', 'ா'],
+      ['ai', 'ஐ', 'ை'],
+      ['au', 'ஔ', 'ௌ'],
+      ['ou', 'ஔ', 'ௌ'],
+      ['ee', 'ஈ', 'ீ'],
+      ['ii', 'ஈ', 'ீ'],
+      ['I',  'ஈ', 'ீ'],
+      ['oo', 'ஊ', 'ூ'],
+      ['uu', 'ஊ', 'ூ'],
+      ['U',  'ஊ', 'ூ'],
+      ['ae', 'ஏ', 'ே'],
+      ['E',  'ஏ', 'ே'],
+      ['oa', 'ஓ', 'ோ'],
+      ['O',  'ஓ', 'ோ'],
+      ['a',  'அ', ''],
+      ['i',  'இ', 'ி'],
+      ['u',  'உ', 'ு'],
+      ['e',  'எ', 'ெ'],
+      ['o',  'ஒ', 'ொ']
+    ];
+
+    function offlineTransliterateWord(word) {
+      if (!word || !/[a-zA-Z]/.test(word)) return word;
+      let i = 0;
+      let out = '';
+      const len = word.length;
+
+      while (i < len) {
+        const ch = word[i];
+        if (!/[a-zA-Z]/.test(ch)) {
+          out += ch;
+          i++;
+          continue;
+        }
+
+        if (word.slice(i, i + 4).toLowerCase() === 'shri') {
+          out += 'ஸ்ரீ';
+          i += 4;
+          continue;
+        }
+        if (word.slice(i, i + 3).toLowerCase() === 'sri') {
+          out += 'ஸ்ரீ';
+          i += 3;
+          continue;
+        }
+
+        let matchedCons = null;
+        for (const [pat, tamilMei] of TAMIL_CONSONANTS) {
+          const slice = word.slice(i, i + pat.length);
+          const isCaseSensitive = /^[A-Z]$/.test(pat);
+          if ((isCaseSensitive && slice === pat) || (!isCaseSensitive && slice.toLowerCase() === pat)) {
+            matchedCons = { pat, tamilMei };
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          i += matchedCons.pat.length;
+          let baseMei = matchedCons.tamilMei;
+          if (matchedCons.pat === 'n' && out.length === 0) {
+            baseMei = 'ந்';
+          }
+
+          let matchedVowel = null;
+          for (const [vPat, indep, dep] of TAMIL_VOWELS) {
+            const vSlice = word.slice(i, i + vPat.length);
+            const isVCase = /^[A-Z]$/.test(vPat);
+            if ((isVCase && vSlice === vPat) || (!isVCase && vSlice.toLowerCase() === vPat)) {
+              matchedVowel = { vPat, dep };
+              break;
+            }
+          }
+
+          if (matchedVowel) {
+            const stem = baseMei.endsWith('்') ? baseMei.slice(0, -1) : baseMei;
+            out += stem + matchedVowel.dep;
+            i += matchedVowel.vPat.length;
+          } else {
+            out += baseMei;
+          }
+          continue;
+        }
+
+        let matchedStandaloneVowel = null;
+        for (const [vPat, indep] of TAMIL_VOWELS) {
+          const vSlice = word.slice(i, i + vPat.length);
+          const isVCase = /^[A-Z]$/.test(vPat);
+          if ((isVCase && vSlice === vPat) || (!isVCase && vSlice.toLowerCase() === vPat)) {
+            matchedStandaloneVowel = { vPat, indep };
+            break;
+          }
+        }
+
+        if (matchedStandaloneVowel) {
+          out += matchedStandaloneVowel.indep;
+          i += matchedStandaloneVowel.vPat.length;
+          continue;
+        }
+
+        out += ch;
+        i++;
+      }
+
+      return out;
+    }
+
+    const translitCache = new Map();
+
+    async function fetchTamilCandidates(word) {
+      const clean = word.trim();
+      if (!clean || !/[a-zA-Z]/.test(clean)) return [];
+      const offline = offlineTransliterateWord(clean);
+
+      if (translitCache.has(clean)) {
+        return translitCache.get(clean);
+      }
+
+      try {
+        const url = `https://inputtools.google.com/request?text=${encodeURIComponent(clean)}&itc=ta-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Network error');
+        const json = await res.json();
+        if (json && json[0] === 'SUCCESS' && json[1] && json[1][0] && Array.isArray(json[1][0][1])) {
+          const list = [...json[1][0][1]];
+          if (offline && !list.includes(offline)) {
+            list.push(offline);
+          }
+          const finalCandidates = list.slice(0, 5);
+          translitCache.set(clean, finalCandidates);
+          return finalCandidates;
+        }
+      } catch (e) {
+        // Offline / blocked fallback
+      }
+
+      return offline ? [offline] : [];
+    }
+
+    async function transliterateFullText(text) {
+      if (!text || !/[a-zA-Z]/.test(text)) return text;
+      const tokens = text.split(/([a-zA-Z]+)/);
+      const converted = await Promise.all(tokens.map(async tok => {
+        if (/^[a-zA-Z]+$/.test(tok)) {
+          const cands = await fetchTamilCandidates(tok);
+          return cands[0] || offlineTransliterateWord(tok);
+        }
+        return tok;
+      }));
+      return converted.join('');
+    }
+
+    function setupTamilAutoTyping() {
+      const tamilInputs = document.querySelectorAll('input[data-tamil-translit="true"]');
+
+      tamilInputs.forEach(input => {
+        const fieldId = input.id;
+        const bar = document.getElementById('suggest_' + fieldId);
+        const toggleBtn = document.querySelector(`[data-toggle-for="${fieldId}"]`);
+        const enSourceId = input.getAttribute('data-en-source');
+
+        let enabled = true;
+        let currentCandidates = [];
+        let lastAutoReplace = null;
+        let requestSeq = 0;
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            enabled = !enabled;
+            toggleBtn.textContent = enabled ? 'அ தமிழ் Auto: ON' : 'அ தமிழ் Auto: OFF';
+            toggleBtn.classList.toggle('off', !enabled);
+            if (!enabled && bar) {
+              bar.classList.remove('visible');
+              bar.innerHTML = '';
+            }
+            input.focus();
+          });
+        }
+
+        function getActiveEnglishToken() {
+          const pos = input.selectionStart ?? input.value.length;
+          const before = input.value.slice(0, pos);
+          const match = before.match(/([a-zA-Z]+)$/);
+          if (!match) return null;
+          return {
+            word: match[1],
+            start: pos - match[1].length,
+            end: pos
+          };
+        }
+
+        function renderBar(tokenObj, candidates) {
+          if (!bar || !enabled) return;
+          bar.innerHTML = '';
+
+          if (!tokenObj || !candidates.length) {
+            bar.classList.remove('visible');
+            return;
+          }
+
+          candidates.forEach((cand, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tamil-chip' + (idx === 0 ? ' primary-choice' : '');
+            btn.textContent = `${idx + 1}. ${cand}`;
+            btn.addEventListener('mousedown', e => {
+              e.preventDefault();
+              applyReplacement(tokenObj, cand, true);
+            });
+            bar.appendChild(btn);
+          });
+
+          const keepEnBtn = document.createElement('button');
+          keepEnBtn.type = 'button';
+          keepEnBtn.className = 'tamil-chip en-fallback';
+          keepEnBtn.textContent = tokenObj.word;
+          keepEnBtn.title = 'Keep English word';
+          keepEnBtn.addEventListener('mousedown', e => {
+            e.preventDefault();
+            bar.classList.remove('visible');
+            currentCandidates = [];
+          });
+          bar.appendChild(keepEnBtn);
+
+          const note = document.createElement('span');
+          note.className = 'tamil-hint-note';
+          note.textContent = 'Space = convert';
+          bar.appendChild(note);
+
+          bar.classList.add('visible');
+        }
+
+        function applyReplacement(tokenObj, replacement, addTrailingSpace) {
+          const val = input.value;
+          const suffix = addTrailingSpace ? ' ' : '';
+          const newVal = val.slice(0, tokenObj.start) + replacement + suffix + val.slice(tokenObj.end);
+          input.value = newVal;
+          const newCursor = tokenObj.start + replacement.length + suffix.length;
+          input.setSelectionRange(newCursor, newCursor);
+
+          lastAutoReplace = {
+            start: tokenObj.start,
+            tamilWord: replacement + suffix,
+            englishWord: tokenObj.word
+          };
+          currentCandidates = [];
+          if (bar) {
+            bar.classList.remove('visible');
+            bar.innerHTML = '';
+          }
+          saveDraft();
+          populatePrintSheet();
+        }
+
+        async function updateSuggestions() {
+          if (!enabled) return;
+          const tokenObj = getActiveEnglishToken();
+          if (!tokenObj) {
+            currentCandidates = [];
+            if (bar) {
+              bar.classList.remove('visible');
+              bar.innerHTML = '';
+            }
+            return;
+          }
+
+          const instantOffline = offlineTransliterateWord(tokenObj.word);
+          currentCandidates = instantOffline ? [instantOffline] : [];
+          renderBar(tokenObj, currentCandidates);
+
+          const seq = ++requestSeq;
+          const cands = await fetchTamilCandidates(tokenObj.word);
+          if (seq !== requestSeq) return;
+          const latestToken = getActiveEnglishToken();
+          if (!latestToken || latestToken.word !== tokenObj.word) return;
+          currentCandidates = cands;
+          renderBar(latestToken, cands);
+        }
+
+        input.addEventListener('focus', async () => {
+          if (!enabled || input.value.trim() !== '' || !enSourceId || !bar) return;
+          const enInput = document.getElementById(enSourceId);
+          const enVal = enInput ? enInput.value.trim() : '';
+          if (!enVal || !/[a-zA-Z]/.test(enVal)) return;
+
+          const previewTamil = await transliterateFullText(enVal);
+          if (document.activeElement !== input || input.value.trim() !== '') return;
+
+          bar.innerHTML = '';
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'tamil-chip primary-choice';
+          copyBtn.textContent = `✨ Convert "${enVal}" → ${previewTamil}`;
+          copyBtn.addEventListener('mousedown', e => {
+            e.preventDefault();
+            input.value = previewTamil;
+            bar.classList.remove('visible');
+            bar.innerHTML = '';
+            saveDraft();
+            populatePrintSheet();
+          });
+          bar.appendChild(copyBtn);
+          bar.classList.add('visible');
+        });
+
+        input.addEventListener('input', () => {
+          lastAutoReplace = null;
+          updateSuggestions();
+        });
+
+        input.addEventListener('keydown', e => {
+          if (!enabled) return;
+
+          if (e.key === 'Backspace' && lastAutoReplace) {
+            const pos = input.selectionStart;
+            if (pos === lastAutoReplace.start + lastAutoReplace.tamilWord.length) {
+              e.preventDefault();
+              const val = input.value;
+              input.value = val.slice(0, lastAutoReplace.start) + lastAutoReplace.englishWord + val.slice(pos);
+              const restorePos = lastAutoReplace.start + lastAutoReplace.englishWord.length;
+              input.setSelectionRange(restorePos, restorePos);
+              lastAutoReplace = null;
+              updateSuggestions();
+              saveDraft();
+              return;
+            }
+          }
+
+          const tokenObj = getActiveEnglishToken();
+          if (!tokenObj) return;
+
+          if (e.key === ' ' || e.key === 'Enter') {
+            const choice = currentCandidates[0] || offlineTransliterateWord(tokenObj.word);
+            if (choice && choice !== tokenObj.word) {
+              e.preventDefault();
+              applyReplacement(tokenObj, choice, e.key === ' ');
+            }
+            return;
+          }
+
+          if (/^[1-5]$/.test(e.key) && currentCandidates.length > 0) {
+            const idx = parseInt(e.key, 10) - 1;
+            if (currentCandidates[idx]) {
+              e.preventDefault();
+              applyReplacement(tokenObj, currentCandidates[idx], true);
+            }
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          if (enabled) {
+            const tokenObj = getActiveEnglishToken();
+            if (tokenObj) {
+              const choice = currentCandidates[0] || offlineTransliterateWord(tokenObj.word);
+              if (choice && choice !== tokenObj.word) {
+                applyReplacement(tokenObj, choice, false);
+              }
+            }
+          }
+          setTimeout(() => {
+            if (bar && document.activeElement !== input) {
+              bar.classList.remove('visible');
+            }
+          }, 150);
+        });
+      });
+    }
+
+    /* =====================================================================
+       STANDARD FORM HELPERS (AADHAAR FORMAT, AUTO-SAVE, PRINT PREVIEW)
+       ===================================================================== */
     function formatAadhaar(val) {
       const digits = val.replace(/\D/g, '').slice(0, 12);
       return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
@@ -1063,6 +1562,7 @@
     form.addEventListener('change', saveDraft);
     window.addEventListener('beforeprint', populatePrintSheet);
 
+    setupTamilAutoTyping();
     loadDraft();
     populatePrintSheet();
   </script>
